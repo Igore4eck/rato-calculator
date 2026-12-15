@@ -109,6 +109,9 @@ input[type=range] { width: 100%; accent-color: var(--accent); margin: 6px 0 0; }
 .pill .wound, .pill .bruise, .pill b { font-weight: 600; }
 details summary { cursor: pointer; color: var(--accent); font-size: 14px; padding: 2px 0; }
 details > summary + * { margin-top: 8px; }
+.about-list { margin: 0; padding-left: 20px; display: grid; gap: 6px; line-height: 1.45; }
+.about summary { font-size: 16px; font-weight: 600; }
+.about .muted { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
 ol.steps { padding-left: 20px; margin: 6px 0 0; }
 ol.steps li { margin: 8px 0; }
 ol.steps .f { display: block; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
@@ -127,6 +130,13 @@ ol.steps .f { display: block; font-family: ui-monospace, "Cascadia Mono", Consol
     <button class="btn" id="theme" type="button" aria-label="Light / dark">◐</button>
   </div>
 </header>
+<section class="card about" style="margin:0 0 16px">
+  <details>
+    <summary data-t="aboutH"></summary>
+    <div data-lang="en"><ol class="about-list"><li><b>One physical model for every hit.</b> A blow carries real energy and momentum, computed from the weapon itself (mass, length, balance, where on it the hit lands), the fighter's skill and body, and how fast he moves. There are no per-weapon damage multipliers: weapons differ because their geometry and mass differ.</li><li><b>Energy against armor.</b> Armor resists by its value, its material and how wide the edge or point is. Only the energy that beats that resistance wounds. A point looks for gaps, an edge needs far more, a needle bodkin slips through mail rings.</li><li><b>Blunt trauma.</b> A blow that does not get through still bruises by its momentum. Maces bruise through any armor about evenly; thick armor spreads the blow.</li><li><b>Limits of arm and shaft.</b> A man can put only so much into one swing; a shaft, arrow or lance can push only so much before it bends, slips or snaps, and the excess passes weakened. Light weapons win by speed, heavy ones by weight.</li><li><b>Armor by zone.</b> Head, face, neck, shoulders, chest, arms and legs each count the best material that covers them, with layers (plate over mail, leather over padding). Armor wears by the energy it stopped.</li><li><b>Shields are boards.</b> A blow's energy meets the shield's material, size and density. Missiles that stick in a shield add weight: it rises slower and blocks cost more stamina.</li><li><b>Balance and stamina.</b> The blow's momentum knocks the defender's balance; a broken guard staggers. Every swing, block and miss costs stamina, and a tired fighter hits weaker and moves slower.</li><li><b>Wounds stay.</b> Hits to limbs, head, chest and belly leave wounds that bleed and are bandaged in battle, and heroes carry them onto the campaign map.</li><li><b>One model everywhere.</b> The same model runs in battle, in auto-resolve, in troop strength and in item tooltips.</li></ol><p class="muted">The calculator shows one clean hit by this model. In battle the impact point, speed and fatigue are live, so real hits vary around these numbers.</p></div>
+    <div data-lang="ru"><ol class="about-list"><li><b>Одна физическая модель для каждого удара.</b> Удар несёт настоящую энергию и импульс: они считаются от самого оружия (масса, длина, баланс, куда пришёлся удар), навыка и тела бойца и его скорости. Множителей урона под отдельное оружие нет: оружие различается, потому что различаются его форма и масса.</li><li><b>Энергия против брони.</b> Броня держит по своему значению, материалу и ширине лезвия или острия. Ранит только та энергия, что победила это сопротивление. Остриё ищет щели, лезвию нужно гораздо больше, игольчатый наконечник проходит сквозь кольца кольчуги.</li><li><b>Ушиб.</b> Удар, который не пробил, всё равно бьёт импульсом. Булава бьёт сквозь любую броню примерно одинаково; толстая броня распределяет удар.</li><li><b>Пределы руки и древка.</b> Человек может вложить в один взмах только столько; древко, стрела или копьё давят только до предела, потом гнутся, скользят в руке или ломаются, и излишек проходит ослабленным. Лёгкое оружие берёт скоростью, тяжёлое — весом.</li><li><b>Броня по зонам.</b> Голова, лицо, шея, плечи, грудь, руки и ноги считаются по лучшему материалу, который их закрывает, со слоями (латы на кольчуге, кожа на подкладке). Броня изнашивается на ту энергию, что остановила.</li><li><b>Щит — это доска.</b> Энергия удара встречает материал, размер и плотность щита. Застрявшие снаряды добавляют вес: щит поднимается медленнее, блок стоит больше выносливости.</li><li><b>Равновесие и выносливость.</b> Импульс удара сбивает равновесие защитника; сломанный блок оглушает. Каждый взмах, блок и промах стоит выносливости, а уставший бьёт слабее и двигается медленнее.</li><li><b>Раны остаются.</b> Попадания в руки, ноги, голову, грудь и живот оставляют раны: они кровоточат, их перевязывают в бою, и герои уносят их на карту кампании.</li><li><b>Одна модель везде.</b> Та же модель работает в бою, в автобое, в оценке силы войск и в подсказках предметов.</li></ol><p class="muted">Калькулятор показывает один чистый удар по этой модели. В бою точка удара, скорость и усталость живые, поэтому настоящие удары колеблются вокруг этих чисел.</p></div>
+  </details>
+</section>
 <main class="layout">
   <div class="inputs">
   <section>
@@ -283,7 +293,7 @@ const T = {
     closing: "Сближение (конь, встречное движение), м/с", thrownW: "Метательное оружие", skill: "Навык", perks: "Перки урона, %",
     target: "Цель", part: "Куда попал", kit: "Снаряжение", custom: "Своя броня", afilter: "Поиск брони",
     HeadArmor: "Шлем", BodyArmor: "Доспех", Cape: "Плечи / накидка", HandArmor: "Перчатки", LegArmor: "Ноги",
-    aval: "Значение брони", acls: "Класс брони", how: "Как посчитано",
+    aval: "Значение брони", acls: "Класс брони", how: "Как посчитано", aboutH: "Как устроена боевая система RATO",
     none: "— нет —", total: "урон в игре", model: "модель", wound: "рана", trauma: "ушиб", pierced: "пробил", notPierced: "не пробил",
     breakCh: "шанс сломать древко", partMul: "множитель части тела",
     parts: { Head: "Голова", Face: "Лицо", Neck: "Шея", Chest: "Грудь", Abdomen: "Живот", Shoulder: "Плечо", Armpit: "Подмышка", Arm: "Рука", Legs: "Ноги" },
@@ -308,7 +318,7 @@ const T = {
     closing: "Closing speed (horse, target moving in), m/s", thrownW: "Thrown weapon", skill: "Skill", perks: "Damage perks, %",
     target: "Target", part: "Hit on", kit: "Equipment", custom: "Custom armor", afilter: "Find armor",
     HeadArmor: "Helmet", BodyArmor: "Body armor", Cape: "Shoulders / cape", HandArmor: "Gloves", LegArmor: "Legs",
-    aval: "Armor value", acls: "Armor class", how: "How it is calculated",
+    aval: "Armor value", acls: "Armor class", how: "How it is calculated", aboutH: "How RATO combat works",
     none: "— none —", total: "damage in game", model: "model", wound: "wound", trauma: "bruise", pierced: "pierced", notPierced: "not pierced",
     breakCh: "chance to snap the shaft", partMul: "body part multiplier",
     parts: { Head: "Head", Face: "Face", Neck: "Neck", Chest: "Chest", Abdomen: "Abdomen", Shoulder: "Shoulder", Armpit: "Armpit", Arm: "Arm", Legs: "Legs" },
@@ -1207,6 +1217,7 @@ function explain(L, built, res, armor, ci, mul, total, inGame, perkF, breakCh, p
 function applyTexts() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach(el => { const k = el.getAttribute("data-t"); if (T[lang][k]) el.textContent = T[lang][k]; });
+  document.querySelectorAll("[data-lang]").forEach(el => { el.hidden = el.getAttribute("data-lang") !== lang; });
   [...$("part").options].forEach(o => o.textContent = T[lang].parts[o.value]);
   [...$("ccls").options].forEach(o => o.textContent = T[lang].classes[o.value]);
   [...$("grade").options].forEach(o => o.textContent = T[lang].grades[o.value]);
